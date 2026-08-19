@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DuniaPintar - Belajar Seru Lewat Video!</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Fredoka (Ceria) & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #FF5964;  /* Coral Red */
+            --secondary-color: #35A7FF;/* Sky Blue */
+            --yellow-color: #FFE66D;   /* Bright Yellow */
+            --green-color: #4EAD5B;    /* Apple Green */
+            --purple-color: #A06CD5;   /* Playful Purple */
+            --dark-bg: #2E3A59;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F7F9FC;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: 'Fredoka', cursive;
+        }
+
+        /* Navbar Custom */
+        .navbar {
+            background: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--dark-bg) !important;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #E0F7FA 0%, #FFF9C4 100%);
+            padding: 80px 0 100px;
+            border-radius: 0 0 50px 50px;
+            position: relative;
+        }
+
+        .btn-custom {
+            font-family: 'Fredoka', cursive;
+            font-size: 1.2rem;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-custom-primary:hover {
+            background-color: #ff3b48;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Card Category */
+        .category-card {
+            border: none;
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 15px;
+            color: white;
+        }
+
+        /* Video Cards */
+        .video-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .thumbnail-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thumbnail-container img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover .play-btn {
+            background: var(--primary-color);
+            color: white;
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+
+        .badge-age {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--yellow-color);
+            color: var(--dark-bg);
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Modal Player Styling */
+        .modal-content {
+            border-radius: 25px;
+            border: none;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 60px 0 30px;
+            border-radius: 50px 50px 0 0;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold" href="#">
+                <i class="fa-solid fa-rocket me-2"></i>DuniaPintar
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kategori">Kategori</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#video">Video Populer</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="#" class="btn btn-custom btn-custom-primary text-white text-decoration-none">Mulai Belajar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="beranda">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold mb-3 shadow-sm">
+                        <i class="fa-solid fa-star text-warning me-1"></i> Platform Belajar No. 1
+                    </span>
+                    <h1 class="display-4 fw-bold text-dark mb-3">Belajar Jadi Lebih Seru & Penuh Warna! 🎈</h1>
+                    <p class="lead text-muted mb-4">Ratusan video edukasi interaktif untuk membantu si kecil eksplorasi sains, matematika, bahasa, dan seni dengan menyenangkan.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#video" class="btn btn-custom btn-custom-primary">Tonton Gratis</a>
+                        <a href="#kategori" class="btn btn-custom bg-white text-dark">Lihat Topik</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://img.freepik.com/free-vector/happy-children-jumping-summer-meadow_74855-5852.jpg" alt="Anak-anak Belajar" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KATEGORI BELAJAR -->
+    <section class="py-5" id="kategori">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold fs-1 text-dark">Pilih Petualanganmu! 🎨</h2>
+                <p class="text-muted">Eksplorasi berbagai kategori pelajaran menarik</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="category-card" style="background: #FFF0F1;">
+                        <div class="category-icon" style="background: var(--primary-color);">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+                        <h4 class="h5 fw-bold mb-1">Sains Seru</h4>
+                        <small class="text-muted">120+ Video</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="category-card" style="background: #EBF5FF;">
+                        <div class="category-icon" style="background: var(--secondary-color);">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <h4 class="h5 fw-bold mb-1">Matematika</h4>
+                        <small class="text-muted">95+ Video</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="category-card" style="background: #FEF9E7;">
+                        <div class="category-icon" style="background: var(--yellow-color); color: #333;">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <h4 class="h5 fw-bold mb-1">Bahasa Inggris</h4>
+                        <small class="text-muted">80+ Video</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="category-card" style="background: #EAF2EA;">
+                        <div class="category-icon" style="background: var(--green-color);">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h4 class="h5 fw-bold mb-1">Seni & Musik</h4>
+                        <small class="text-muted">150+ Video</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO POPULER SECTION -->
+    <section class="py-5 bg-light" id="video">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+                <div>
+                    <h2 class="fw-bold fs-1 text-dark">Video Favorit Minggu Ini 🌟</h2>
+                    <p class="text-muted mb-0">Video paling sering ditonton oleh teman-temanmu</p>
+                </div>
+                <a href="#" class="btn btn-outline-primary rounded-pill d-none d-md-block fw-bold">Lihat Semua</a>
+            </div>
+
+            <div class="row g-4">
+                <!-- Video Item 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card video-card h-100">
+                        <div class="thumbnail-container">
+                            <span class="badge-age">Umur 4-7 Thn</span>
+                            <img src="https://img.freepik.com/free-vector/space-background-with-planets_23-2148960837.jpg" alt="Tata Surya">
+                            <a href="#" class="play-btn text-decoration-none" data-bs-toggle="modal" data-bs-target="#videoModal" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                                <i class="fa-solid fa-play ms-1"></i>
+                            </a>
+                        </div>
+                        <div class="card-body p-4">
+                            <span class="text-primary fw-bold small">Sains & Alam</span>
+                            <h5 class="card-title fw-bold mt-1">Mengenal Planet di Tata Surya</h5>
+                            <p class="card-text text-muted small">Jelajahi luar angkasa dan kenali planet-planet bersama Kapten Bubu!</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <small class="text-muted"><i class="fa-regular fa-clock me-1"></i> 10 Menit</small>
+                                <small class="text-warning fw-bold"><i class="fa-solid fa-star me-1"></i> 4.9</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Item 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card video-card h-100">
+                        <div class="thumbnail-container">
+                            <span class="badge-age">Umur 3-5 Thn</span>
+                            <img src="https://img.freepik.com/free-vector/cute-animals-pattern-background_23-2148652309.jpg" alt="Hewan">
+                            <a href="#" class="play-btn text-decoration-none" data-bs-toggle="modal" data-bs-target="#videoModal" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                                <i class="fa-solid fa-play ms-1"></i>
+                            </a>
+                        </div>
+                        <div class="card-body p-4">
+                            <span class="text-success fw-bold small">Bahasa Inggris</span>
+                            <h5 class="card-title fw-bold mt-1">Belajar Nama Hewan & Suaranya</h5>
+                            <p class="card-text text-muted small">Bernyanyi bersama sambil mengenal hewan-hewan lucu di peternakan.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <small class="text-muted"><i class="fa-regular fa-clock me-1"></i> 8 Menit</small>
+                                <small class="text-warning fw-bold"><i class="fa-solid fa-star me-1"></i> 5.0</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Item 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card video-card h-100">
+                        <div class="thumbnail-container">
+                            <span class="badge-age">Umur 6-9 Thn</span>
+                            <img src="https://img.freepik.com/free-vector/math-background-with-fun-elements_23-2148158580.jpg" alt="Matematika">
+                            <a href="#" class="play-btn text-decoration-none" data-bs-toggle="modal" data-bs-target="#videoModal" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                                <i class="fa-solid fa-play ms-1"></i>
+                            </a>
+                        </div>
+                        <div class="card-body p-4">
+                            <span class="text-info fw-bold small">Matematika</span>
+                            <h5 class="card-title fw-bold mt-1">Trik Mudah Penjumlahan Cepat</h5>
+                            <p class="card-text text-muted small">Belajar berhitung jadi mudah dan cepat dengan animasi interaktif.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <small class="text-muted"><i class="fa-regular fa-clock me-1"></i> 12 Menit</small>
+                                <small class="text-warning fw-bold"><i class="fa-solid fa-star me-1"></i> 4.8</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL POPUP VIDEO PLAYER -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-circle-play me-2"></i>Selamat Menonton!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="ratio ratio-16x9">
+                        <iframe src="" id="videoIframe" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5">
+                    <h3 class="fw-bold mb-3 text-warning"><i class="fa-solid fa-rocket me-2"></i>DuniaPintar</h3>
+                    <p class="text-white-50">Media pembelajaran video interaktif untuk membantu anak-anak tumbuh cerdas, kreatif, dan berkarakter melalui cara yang menyenangkan.</p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Tautan Cepat</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50">Tentang Kami</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50">Kategori Kursus</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-white-50">Panduan Orang Tua</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h5 class="fw-bold mb-3">Ikuti Petualangan Kami</h5>
+                    <div class="d-flex gap-3 fs-4">
+                        <a href="#" class="text-white"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="text-white"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="text-white"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center text-white-50 small pt-2">
+                <p>&copy; 2026 DuniaPintar. Dibuat khusus untuk kecerdasan anak-anak Indonesia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (include Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS untuk Video Modal -->
+    <script>
+        const videoModal = document.getElementById('videoModal');
+        const videoIframe = document.getElementById('videoIframe');
+
+        videoModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const videoSrc = button.getAttribute('data-video');
+            videoIframe.setAttribute('src', videoSrc + "?autoplay=1");
+        });
+
+        videoModal.addEventListener('hide.bs.modal', function () {
+            videoIframe.setAttribute('src', '');
+        });
+    </script>
+</body>
+</html>
